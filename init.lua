@@ -504,6 +504,11 @@ require('lazy').setup({
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
 
+      -- Apply capabilities to all LSP clients
+      vim.lsp.config('*', {
+        capabilities = capabilities,
+      })
+
       -- Enable the following language servers
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --
@@ -530,6 +535,16 @@ require('lazy').setup({
         },
       }
 
+      for server_name, server_opts in pairs(servers) do
+        vim.lsp.config(server_name, server_opts)
+      end
+
+      -- Configure ocamllsp from opam switch 'batteries'
+      vim.lsp.config('ocamllsp', {
+        cmd = { 'opam', 'exec', '--switch=batteries', '--', 'ocamllsp' },
+      })
+      vim.lsp.enable 'ocamllsp'
+
       require('mason').setup()
 
       -- You can add other tools here that you want Mason to install
@@ -540,18 +555,7 @@ require('lazy').setup({
       })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-      require('mason-lspconfig').setup {
-        handlers = {
-          function(server_name)
-            local server = servers[server_name] or {}
-            -- This handles overriding only values explicitly passed
-            -- by the server configuration above. Useful when disabling
-            -- certain features of an LSP (for example, turning off formatting for ts_ls)
-            server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-            require('lspconfig')[server_name].setup(server)
-          end,
-        },
-      }
+      require('mason-lspconfig').setup()
     end,
   },
 
@@ -595,6 +599,12 @@ require('lazy').setup({
         --
         -- You can use 'stop_after_first' to run the first available formatter from the list
         -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      },
+      formatters = {
+        ocamlformat = {
+          command = 'opam',
+          args = { 'exec', '--switch=batteries', '--', 'ocamlformat', '--enable-outside-detected-project', '--name', '$FILENAME', '-' },
+        },
       },
     },
   },
