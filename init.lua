@@ -555,6 +555,7 @@ require('lazy').setup({
         ocamllsp = {},
         gopls = {},
         pyright = {},
+        ols = {},
         -- ... etc. See `:help lspconfig-all` for a list of all the pre-configured LSPs
         lua_ls = {
           -- cmd = {...},
@@ -632,6 +633,7 @@ require('lazy').setup({
       formatters_by_ft = {
         lua = { 'stylua' },
         ocaml = { 'ocamlformat' },
+        odin = { 'odinfmt' },
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --
@@ -818,7 +820,7 @@ require('lazy').setup({
       ts.setup()
 
       -- Install and update desired parsers
-      ts.install { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+      ts.install { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'odin', 'query', 'vim', 'vimdoc' }
 
       -- Enable Treesitter highlighting and indentation for buffers
       vim.api.nvim_create_autocmd('FileType', {
