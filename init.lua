@@ -838,6 +838,14 @@ require('lazy').setup({
           name = 'Notes',
           path = '~/Nextcloud/Notes',
         },
+        {
+          name = 'Recipes',
+          path = '~/Nextcloud/Recipes',
+        },
+        {
+          name = 'Strahd',
+          path = '~/Nextcloud/Dungeons and Dragons D&D/Curse of Strahd',
+        },
       },
     },
   },
